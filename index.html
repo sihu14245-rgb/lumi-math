@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMI MATH</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, sans-serif;
+  background: #f3f7ff;
+  color: #24334b;
+}
+header {
+  background: #347fd6;
+  color: white;
+  padding: 30px 22px;
+  border-radius: 0 0 25px 25px;
+}
+header h1 { margin: 0; font-size: 30px; }
+header p { margin-bottom: 0; opacity: .9; }
+main { padding: 22px; max-width: 600px; margin: auto; }
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 14px #183c6410;
+}
+.unit {
+  border: 2px solid #dceaff;
+  cursor: pointer;
+  transition: .2s;
+}
+.unit:active { transform: scale(.98); }
+button {
+  border: 0;
+  background: #347fd6;
+  color: white;
+  border-radius: 12px;
+  padding: 13px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled { opacity: .5; }
+.answer {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  text-align: left;
+  background: #edf4ff;
+  color: #24334b;
+  border: 2px solid #dceaff;
+}
+.answer.selected { border-color: #347fd6; background: #e0edff; }
+#quiz { display: none; }
+#feedback { line-height: 1.7; }
+.small { color: #718096; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📘 LUMI MATH</h1>
+  <p>친구들과 함께하는 수학 시험 대비!</p>
+</header>
+
+<main>
+  <section id="home">
+    <div class="card">
+      <h2>반가워! 👋</h2>
+      <p>오늘도 수학 실력을 키워보자.</p>
+      <p class="small">중학교 2학년 · 2학기 기말고사</p>
+    </div>
+
+    <h2>📚 학습할 단원</h2>
+
+    <div class="card unit" onclick="startQuiz(7)">
+      <h3>7단원. 도형의 닮음과 피타고라스 정리</h3>
+      <p class="small">닮음비 · 피타고라스 정리</p>
+      <button>문제 풀기 →</button>
+    </div>
+
+    <div class="card unit" onclick="startQuiz(8)">
+      <h3>8단원. 경우의 수와 확률</h3>
+      <p class="small">경우의 수 · 확률</p>
+      <button>문제 풀기 →</button>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <button onclick="goHome()" style="background:#8294aa">← 돌아가기</button>
+    <div class="card" style="margin-top:15px">
+      <p class="small" id="progress"></p>
+      <h3 id="question"></h3>
+      <div id="answers"></div>
+      <div id="feedback"></div>
+      <button id="next" onclick="nextQuestion()" disabled>다음 문제 →</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const questions = {
+7: [
+{
+q:"두 삼각형의 닮음비가 2:3일 때, 작은 삼각형의 한 변이 6cm라면 대응하는 큰 삼각형의 변은?",
+a:["4cm","8cm","9cm","12cm","15cm"],
+c:2,
+e:"닮음비는 작은 삼각형 : 큰 삼각형 = 2 : 3이야. 6 × 3/2 = 9cm."
+},
+{
+q:"직각삼각형의 두 직각변의 길이가 3cm, 4cm일 때 빗변의 길이는?",
+a:["5cm","6cm","7cm","8cm","9cm"],
+c:0,
+e:"피타고라스 정리에 의해 빗변² = 3² + 4² = 25. 따라서 5cm야."
+},
+{
+q:"닮음비가 2:5인 두 도형의 넓이의 비는?",
+a:["2:5","4:25","5:2","4:10","8:25"],
+c:1,
+e:"넓이의 비는 닮음비의 제곱이므로 2²:5² = 4:25야."
+},
+{
+q:"직각삼각형의 빗변이 13cm이고 한 직각변이 5cm라면 다른 직각변은?",
+a:["8cm","10cm","11cm","12cm","14cm"],
+c:3,
+e:"다른 변² = 13² - 5² = 144이므로 12cm야."
+}
+],
+8: [
+{
+q:"서로 다른 셔츠 3벌과 바지 2벌이 있다. 셔츠와 바지를 하나씩 골라 입는 방법은?",
+a:["3가지","5가지","6가지","8가지","9가지"],
+c:2,
+e:"곱의 법칙에 의해 3 × 2 = 6가지야."
+},
+{
+q:"주사위 한 개를 던질 때 짝수가 나올 확률은?",
+a:["1/6","1/3","1/2","2/3","5/6"],
+c:2,
+e:"짝수는 2, 4, 6으로 3가지야. 전체 6가지이므로 3/6 = 1/2."
+},
+{
+q:"동전 두 개를 동시에 던질 때 모두 앞면이 나올 확률은?",
+a:["1/4","1/3","1/2","2/3","3/4"],
+c:0,
+e:"전체 경우는 HH, HT, TH, TT의 4가지야. 모두 앞면은 1가지이므로 1/4."
+},
+{
+q:"숫자 1, 2, 3을 한 번씩만 사용하여 만들 수 있는 두 자리 자연수는 모두 몇 개일까?",
+a:["3개","4개","5개","6개","9개"],
+c:3,
+e:"십의 자리 3가지, 일의 자리 2가지이므로 3 × 2 = 6개야."
+}
+]
+};
+
+let current = [];
+let index = 0;
+let score = 0;
+let selected = -1;
+
+function startQuiz(unit) {
+  current = [...questions[unit]].sort(() => Math.random() - 0.5);
+  index = 0;
+  score = 0;
+  document.getElementById("home").style.display = "none";
+  document.getElementById("quiz").style.display = "block";
+  showQuestion();
+}
+
+function showQuestion() {
+  selected = -1;
+  const q = current[index];
+  document.getElementById("progress").textContent =
+    `문제 ${index+1} / ${current.length} · 현재 점수 ${score}점`;
+  document.getElementById("question").textContent = q.q;
+  document.getElementById("feedback").innerHTML = "";
+  document.getElementById("next").disabled = true;
+  document.getElementById("next").textContent =
+    index === current.length - 1 ? "결과 보기" : "다음 문제 →";
+
+  const area = document.getElementById("answers");
+  area.innerHTML = "";
+
+  q.a.forEach((answer, i) => {
+    const btn = document.createElement("button");
+    btn.className = "answer";
+    btn.textContent = `${i+1}. ${answer}`;
+    btn.onclick = () => checkAnswer(i);
+    area.appendChild(btn);
+  });
+}
+
+function checkAnswer(choice) {
+  if (selected !== -1) return;
+  selected = choice;
+  const q = current[index];
+  const correct = choice === q.c;
+  if (correct) score++;
+
+  document.querySelectorAll(".answer").forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.c) btn.style.background = "#d9f7e6";
+    if (i === choice && !correct) btn.style.background = "#ffe0e0";
+  });
+
+  document.getElementById("feedback").innerHTML =
+    `<p><b>${correct ? "🎉 정답이야!" : "아쉽다! 정답을 확인해 보자."}</b></p>
+     <p>${q.e}</p>`;
+  document.getElementById("next").disabled = false;
+}
+
+function nextQuestion() {
+  index++;
+  if (index < current.length) {
+    showQuestion();
+  } else {
+    document.getElementById("quiz").innerHTML =
+      `<div class="card">
+       <h2>🎉 퀴즈 완료!</h2>
+       <h1>${score} / ${current.length}점</h1>
+       <p>정답률: ${Math.round(score/current.length*100)}%</p>
+       <button onclick="location.reload()">처음으로 돌아가기</button>
+       </div>`;
+  }
+}
+
+function goHome() {
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("home").style.display = "block";
+}
+</script>
+</body>
+</html>
