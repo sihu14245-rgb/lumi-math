@@ -758,7 +758,8 @@ function checkAnswer(choice) {
   const q = current[index];
   const correct = choice === q.c;
   if (correct) score++;
-
+  else wrongQuestions.push(q); 
+  
   document.querySelectorAll(".answer").forEach((btn, i) => {
     btn.disabled = true;
     if (i === q.c) btn.style.background = "#d9f7e6";
