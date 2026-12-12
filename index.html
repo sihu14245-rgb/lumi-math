@@ -833,11 +833,13 @@ function showWrongNotes() {
       <button onclick="location.reload()">처음으로 돌아가기</button>
     </div>`;
 }  
-
 function goHome() {
   document.getElementById("quiz").style.display = "none";
   document.getElementById("home").style.display = "block";
 }
+
+window.showWrongNotes = showWrongNotes;
+window.goHome = goHome;
 </script>
 </body>
 </html>
