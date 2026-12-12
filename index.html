@@ -768,26 +768,39 @@ function checkAnswer(choice) {
      <p>${q.e}</p>`;
   document.getElementById("next").disabled = false;
 } 
+
 function nextQuestion() {
   index++;
   if (index < current.length) {
     showQuestion();
   } else {
+    const percent = Math.round(score / current.length * 100);
+    const grade =
+      percent >= 90 ? "A" :
+      percent >= 80 ? "B" :
+      percent >= 70 ? "C" :
+      percent >= 60 ? "D" : "E";
+
     document.getElementById("quiz").innerHTML =
-      `<div class="card">
-       <h2>🎉 퀴즈 완료!</h2>
-       <h1>${score} / ${current.length}점</h1>
-       <p>정답률: ${Math.round(score/current.length*100)}%</p>
-       <p style="font-size:24px; font-weight:bold;">등급: ${
-         score / current.length * 100 >= 90 ? "A" :
-         score / current.length * 100 >= 80 ? "B" :
-         score / current.length * 100 >= 70 ? "C" :
-         score / current.length * 100 >= 60 ? "D" : "E"
-       }</p>
-       <button onclick="location.reload()">처음으로 돌아가기</button>
-       </div>`;
+      `<div class="card" style="text-align:center; padding:30px 20px;">
+        <h2 style="font-size:28px;">🎉 QUIZ COMPLETE!</h2>
+        <p style="color:#888;">수고했어! 너의 도전 결과야.</p>
+
+        <div style="background:#f1f5f9; border-radius:18px; padding:25px 10px; margin:20px 0;">
+          <h1 style="font-size:42px; color:#d8a52a; margin:5px;">GRADE ${grade}</h1>
+          <h2 style="font-size:32px; margin:10px;">${score} / ${current.length}점</h2>
+          <p style="font-size:17px;">정답률 ${percent}%</p>
+
+          <div style="background:#ddd; height:12px; border-radius:20px; overflow:hidden;">
+            <div style="background:#35a879; width:${percent}%; height:12px; border-radius:20px;"></div>
+          </div>
+        </div>
+
+        <button onclick="location.reload()">처음으로 돌아가기</button>
+      </div>`;
   }
 }
+
 
 function goHome() {
   document.getElementById("quiz").style.display = "none";
