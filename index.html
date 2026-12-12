@@ -320,7 +320,7 @@ const questions = {
   {
     q:"삼각형 ABC에서 DE∥BC이고 AD:AB=3:4이다. BC=20cm일 때 DE는?",
     a:["10cm","12cm","14cm","15cm","16cm"],
-    c:1,
+    c:3,
 e:"DE:BC=3:4이므로 DE=20×3/4=15cm이다."
   },
   {
@@ -806,6 +806,33 @@ function nextQuestion() {
   }
 }
 
+function showWrongNotes() {
+  const quiz = document.getElementById("quiz");
+
+  if (wrongQuestions.length === 0) {
+    quiz.innerHTML = `
+      <div class="card" style="text-align:center; padding:30px;">
+        <h2>🎉 오답이 없어!</h2>
+        <p>모든 문제를 맞혔어! 정말 대단해!</p>
+        <button onclick="location.reload()">처음으로 돌아가기</button>
+      </div>`;
+    return;
+  }
+
+  quiz.innerHTML = `
+    <div class="card" style="padding:20px;">
+      <h2>📖 나의 오답노트</h2>
+      <p>틀린 문제 ${wrongQuestions.length}개</p>
+      ${wrongQuestions.map((q, i) => `
+        <div style="background:#f1f5f9; padding:15px; margin:12px 0; border-radius:12px;">
+          <b>${i + 1}. ${q.q}</b>
+          <p>정답: ${q.a[q.c]}</p>
+          <p>해설: ${q.e}</p>
+        </div>
+      `).join("")}
+      <button onclick="location.reload()">처음으로 돌아가기</button>
+    </div>`;
+}  
 
 function goHome() {
   document.getElementById("quiz").style.display = "none";
