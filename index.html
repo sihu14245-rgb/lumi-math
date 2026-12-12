@@ -809,6 +809,12 @@ function nextQuestion() {
        <h2>🎉 퀴즈 완료!</h2>
        <h1>${score} / ${current.length}점</h1>
        <p>정답률: ${Math.round(score/current.length*100)}%</p>
+       <p style="font-size:24px; font-weight:bold;">등급: ${
+   ${score / current.length * 100 >= 90 ? "A" :
+  score / current.length * 100 >= 80 ? "B" :
+  score / current.length * 100 >= 70 ? "C" :
+  score / current.length * 100 >= 60 ? "D" : "E"}
+      </p>
        <button onclick="location.reload()">처음으로 돌아가기</button>
        </div>`;
   }
