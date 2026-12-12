@@ -792,14 +792,15 @@ function nextQuestion() {
         <div style="background:#f1f5f9; border-radius:18px; padding:25px 10px; margin:20px 0;">
           <h1 style="font-size:42px; color:#d8a52a; margin:5px;">GRADE ${grade}</h1>
           <h2 style="font-size:32px; margin:10px;">${score} / ${current.length}점</h2>
-          <p style="font-size:17px;">정답률 ${percent}%</
+          <p style="font-size:17px;">정답률 ${percent}%</p>
           <p style="font-size:17px;">틀린 문제 ${wrongQuestions.length}개</p>
 
           <div style="background:#ddd; height:12px; border-radius:20px; overflow:hidden;">
             <div style="background:#35a879; width:${percent}%; height:12px; border-radius:20px;"></div>
           </div>
         </div>
-
+         
+         <button onclick="showWrongNotes()">오답노트 보기</button>
         <button onclick="location.reload()">처음으로 돌아가기</button>
       </div>`;
   }
