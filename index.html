@@ -717,11 +717,13 @@ let current = [];
 let index = 0;
 let score = 0;
 let selected = -1;
+let wrongQuestions = [];
 
 function startQuiz(unit) {
   current = [...questions[unit]].sort(() => Math.random() - 0.5);
   index = 0;
   score = 0;
+  wrongQuestions = [];
   document.getElementById("home").style.display = "none";
   document.getElementById("quiz").style.display = "block";
   showQuestion();
