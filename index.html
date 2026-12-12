@@ -767,8 +767,7 @@ function checkAnswer(choice) {
     `<p><b>${correct ? "🎉 정답이야!" : "아쉽다! 정답을 확인해 보자."}</b></p>
      <p>${q.e}</p>`;
   document.getElementById("next").disabled = false;
-}
-
+} 
 function nextQuestion() {
   index++;
   if (index < current.length) {
@@ -780,11 +779,11 @@ function nextQuestion() {
        <h1>${score} / ${current.length}점</h1>
        <p>정답률: ${Math.round(score/current.length*100)}%</p>
        <p style="font-size:24px; font-weight:bold;">등급: ${
-   ${score / current.length * 100 >= 90 ? "A" :
-  score / current.length * 100 >= 80 ? "B" :
-  score / current.length * 100 >= 70 ? "C" :
-  score / current.length * 100 >= 60 ? "D" : "E"}
-      </p>
+         score / current.length * 100 >= 90 ? "A" :
+         score / current.length * 100 >= 80 ? "B" :
+         score / current.length * 100 >= 70 ? "C" :
+         score / current.length * 100 >= 60 ? "D" : "E"
+       }</p>
        <button onclick="location.reload()">처음으로 돌아가기</button>
        </div>`;
   }
